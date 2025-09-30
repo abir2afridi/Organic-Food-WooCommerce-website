@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Food Images</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .image-creator { margin: 10px 0; }
+        canvas { border: 1px solid #ccc; margin: 5px; }
+        button { padding: 10px 15px; margin: 5px; background: #4eab52; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #3d8b3d; }
+    </style>
+</head>
+<body>
+    <h1>Food Image Creator</h1>
+    <p>Click "Create All Images" to generate and download food images for your website.</p>
+    
+    <button onclick="createAllImages()">Create All Images</button>
+    <div id="images-container"></div>
+
+    <script>
+        function createFoodCanvas(width, height, backgroundColor, text, emoji = '') {
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            
+            // Fill background with gradient
+            const gradient = ctx.createLinearGradient(0, 0, width, height);
+            gradient.addColorStop(0, backgroundColor);
+            gradient.addColorStop(1, shadeColor(backgroundColor, -20));
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, width, height);
+            
+            // Add subtle border
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(1, 1, width-2, height-2);
+            
+            // Add emoji if provided
+            if (emoji) {
+                ctx.font = `${Math.min(width, height) / 3}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(emoji, width/2, height/2 - 10);
+            }
+            
+            // Add text
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${Math.min(width, height) / 12}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+            ctx.shadowBlur = 2;
+            ctx.fillText(text, width/2, height/2 + (emoji ? 30 : 0));
+            
+            return canvas;
+        }
+        
+        function shadeColor(color, percent) {
+            const num = parseInt(color.replace("#",""),16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (0x1000000 + (R<255?R<1?0:R:255)*0x10000 + 
+                (G<255?G<1?0:G:255)*0x100 + (B<255?B<1?0:B:255))
+                .toString(16).slice(1);
+        }
+        
+        function downloadCanvas(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        
+        function createAllImages() {
+            const container = document.getElementById('images-container');
+            container.innerHTML = '<h3>Generated Images (click to download):</h3>';
+            
+            const images = [
+                { name: 'hero-food-bowl.png', width: 600, height: 400, color: '#FF8C00', text: 'Fresh Organic Bowl', emoji: '🥗' },
+                { name: 'meat.png', width: 200, height: 150, color: '#CD5C5C', text: 'Fresh Meat', emoji: '🥩' },
+                { name: 'fruits.png', width: 200, height: 150, color: '#FFD700', text: 'Fresh Fruits', emoji: '🍎' },
+                { name: 'vegetables.png', width: 200, height: 150, color: '#32CD32', text: 'Vegetables', emoji: '🥬' },
+                { name: 'organic.png', width: 200, height: 150, color: '#20B2AA', text: '100% Organic', emoji: '🌿' },
+                { name: 'orange-juice.png', width: 400, height: 400, color: '#FFA500', text: 'Orange Juice', emoji: '🧃' },
+                { name: 'tomato.png', width: 80, height: 80, color: '#FF6347', text: 'Tomato', emoji: '🍅' },
+                { name: 'meat-product.png', width: 80, height: 80, color: '#CD5C5C', text: 'Meat', emoji: '🥩' },
+                { name: 'banana.png', width: 80, height: 80, color: '#FFD700', text: 'Banana', emoji: '🍌' },
+                { name: 'steak.png', width: 80, height: 80, color: '#8B0000', text: 'Steak', emoji: '🥩' },
+                { name: 'carrot.png', width: 80, height: 80, color: '#FFA500', text: 'Carrot', emoji: '🥕' },
+                { name: 'grape-juice.png', width: 80, height: 80, color: '#9932CC', text: 'Grape', emoji: '🍇' }
+            ];
+            
+            images.forEach(img => {
+                const canvas = createFoodCanvas(img.width, img.height, img.color, img.text, img.emoji);
+                canvas.onclick = () => downloadCanvas(canvas, img.name);
+                canvas.style.cursor = 'pointer';
+                canvas.title = `Click to download ${img.name}`;
+                
+                const div = document.createElement('div');
+                div.className = 'image-creator';
+                div.appendChild(canvas);
+                div.appendChild(document.createTextNode(` ${img.name}`));
+                container.appendChild(div);
+            });
+            
+            container.innerHTML += '<p><strong>Instructions:</strong> Click on each image above to download it, then save all images to the "images" folder in your project.</p>';
+        }
+    </script>
+</body>
+</html>

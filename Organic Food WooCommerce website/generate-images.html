@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Food Images</title>
+</head>
+<body>
+    <h2>Generating Food Images...</h2>
+    <div id="images"></div>
+    <script>
+        function createFoodImage(width, height, backgroundColor, text, filename) {
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            
+            // Fill background
+            ctx.fillStyle = backgroundColor;
+            ctx.fillRect(0, 0, width, height);
+            
+            // Add text
+            ctx.fillStyle = 'white';
+            ctx.font = `${Math.min(width, height) / 8}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, width/2, height/2);
+            
+            // Create download link
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/jpeg', 0.8);
+            link.textContent = `Download ${filename}`;
+            link.style.display = 'block';
+            link.style.margin = '10px';
+            
+            document.getElementById('images').appendChild(link);
+        }
+        
+        // Generate all images
+        createFoodImage(600, 400, '#FF8C00', 'Fresh Organic Bowl', 'hero-food-bowl.jpg');
+        createFoodImage(200, 150, '#CD5C5C', 'Fresh Meat', 'meat.jpg');
+        createFoodImage(200, 150, '#FFD700', 'Fresh Fruits', 'fruits.jpg');
+        createFoodImage(200, 150, '#32CD32', 'Vegetables', 'vegetables.jpg');
+        createFoodImage(200, 150, '#20B2AA', 'Organic', 'organic.jpg');
+        createFoodImage(400, 400, '#FFA500', 'Orange Juice', 'orange-juice.jpg');
+        createFoodImage(60, 60, '#FF6347', '🍅', 'tomato.jpg');
+        createFoodImage(60, 60, '#CD5C5C', '🥩', 'meat-product.jpg');
+        createFoodImage(60, 60, '#FFD700', '🍌', 'banana.jpg');
+        createFoodImage(60, 60, '#8B0000', '🥩', 'steak.jpg');
+        createFoodImage(60, 60, '#FFA500', '🥕', 'carrot.jpg');
+        createFoodImage(60, 60, '#9932CC', '🍇', 'grape-juice.jpg');
+        
+        document.body.insertAdjacentHTML('beforeend', '<p>Click each link to download the images and save them in the images/ folder</p>');
+    </script>
+</body>
+</html>

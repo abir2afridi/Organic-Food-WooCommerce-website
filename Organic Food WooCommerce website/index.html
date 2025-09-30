@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyori - Organic Food Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="left-section">
+                    <div class="department-selector">
+                        <i class="fas fa-th-large"></i>
+                        <span>All Departments</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="right-section">
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>1900 - 5000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Header -->
+            <div class="main-header">
+                <div class="logo">
+                    <span style="color: #4eab52; font-size: 24px; font-weight: bold;">🌱 hyori</span>
+                </div>
+
+                <div class="search-section">
+                    <div class="search-bar">
+                        <select class="category-select">
+                            <option>Select a category</option>
+                            <option>Fresh Vegetables</option>
+                            <option>Fresh Fruits</option>
+                            <option>Organic Products</option>
+                            <option>Meat & Seafood</option>
+                        </select>
+                        <input type="text" placeholder="Search product..." class="search-input">
+                        <button class="search-btn">Search</button>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <div class="action-item">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="action-item">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge">0</span>
+                    </div>
+                    <div class="action-item">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="navigation">
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link active">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-link">Shop <i class="fas fa-chevron-down"></i></a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-link">Blog <i class="fas fa-chevron-down"></i></a>
+                    </li>
+                    <li><a href="#" class="nav-link">About</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-link">Pages <i class="fas fa-chevron-down"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="special-offer">SPECIAL OFFER</span>
+                    <h1 class="hero-title">Feel Good Food</h1>
+                    <p class="hero-subtitle">Sale up to 30% off products</p>
+                    <button class="cta-btn">Shop Now</button>
+                </div>
+                <div class="hero-image">
+                    <img src="images/hero-food-bowl.png" alt="Fresh Organic Food Bowl" class="hero-main-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hero-svg-image" style="display:none;">
+                        <svg width="600" height="400" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <!-- Background gradient matching design -->
+                                <linearGradient id="heroBackground" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#a7f3d0;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#6ee7b7;stop-opacity:1" />
+                                </linearGradient>
+                                <!-- Wooden bowl gradient -->
+                                <radialGradient id="woodenBowl" cx="50%" cy="40%">
+                                    <stop offset="0%" style="stop-color:#D2691E;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#A0522D;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#8B4513;stop-opacity:1" />
+                                </radialGradient>
+                                <!-- Bowl interior -->
+                                <radialGradient id="bowlInterior" cx="50%" cy="30%">
+                                    <stop offset="0%" style="stop-color:#F5DEB3;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#D2B48C;stop-opacity:1" />
+                                </radialGradient>
+                            </defs>
+                            
+                            <!-- Background -->
+                            <rect width="600" height="400" fill="url(#heroBackground)" rx="25"/>
+                            
+                            <!-- Wooden bowl shadow -->
+                            <ellipse cx="320" cy="280" rx="180" ry="30" fill="rgba(0,0,0,0.1)"/>
+                            
+                            <!-- Wooden bowl -->
+                            <ellipse cx="320" cy="200" rx="170" ry="120" fill="url(#woodenBowl)"/>
+                            <ellipse cx="320" cy="180" rx="150" ry="100" fill="url(#bowlInterior)"/>
+                            
+                            <!-- Fresh vegetables and ingredients -->
+                            
+                            <!-- Sliced cucumbers -->
+                            <circle cx="250" cy="160" r="18" fill="#F0FFF0" stroke="#32CD32" stroke-width="2"/>
+                            <circle cx="250" cy="160" r="12" fill="#E6FFE6"/>
+                            <circle cx="280" cy="140" r="16" fill="#F0FFF0" stroke="#32CD32" stroke-width="2"/>
+                            <circle cx="280" cy="140" r="10" fill="#E6FFE6"/>
+                            <circle cx="220" cy="180" r="15" fill="#F0FFF0" stroke="#32CD32" stroke-width="2"/>
+                            
+                            <!-- Cherry tomatoes -->
+                            <circle cx="380" cy="150" r="16" fill="#FF6347"/>
+                            <path d="M380 138 Q385 135 390 138" stroke="#228B22" stroke-width="2" fill="none"/>
+                            <circle cx="350" cy="170" r="14" fill="#FF4500"/>
+                            <path d="M350 158 Q355 155 360 158" stroke="#228B22" stroke-width="2" fill="none"/>
+                            <circle cx="400" cy="180" r="15" fill="#FF6347"/>
+                            
+                            <!-- Avocado slices -->
+                            <ellipse cx="320" cy="160" rx="20" ry="15" fill="#9ACD32"/>
+                            <ellipse cx="320" cy="160" rx="15" ry="10" fill="#ADFF2F"/>
+                            <circle cx="320" cy="160" r="4" fill="#8B4513"/>
+                            <ellipse cx="290" cy="180" rx="18" ry="12" fill="#9ACD32"/>
+                            <ellipse cx="290" cy="180" rx="13" ry="8" fill="#ADFF2F"/>
+                            
+                            <!-- Red bell pepper strips -->
+                            <path d="M350 200 Q360 195 370 200 Q365 210 355 205 Q345 210 350 200" fill="#DC143C"/>
+                            <path d="M380 190 Q390 185 400 190 Q395 200 385 195 Q375 200 380 190" fill="#FF1493"/>
+                            
+                            <!-- Radish slices -->
+                            <circle cx="260" cy="200" r="12" fill="#FFB6C1"/>
+                            <circle cx="260" cy="200" r="8" fill="white"/>
+                            <circle cx="240" cy="210" r="10" fill="#FFB6C1"/>
+                            <circle cx="240" cy="210" r="6" fill="white"/>
+                            
+                            <!-- Fresh herbs (parsley/cilantro) -->
+                            <g id="herbs">
+                                <path d="M200 160 Q205 150 210 160 Q215 150 220 160" stroke="#228B22" stroke-width="2" fill="none"/>
+                                <path d="M205 155 Q208 150 211 155" stroke="#32CD32" stroke-width="1" fill="none"/>
+                                <path d="M380 210 Q385 200 390 210 Q395 200 400 210" stroke="#228B22" stroke-width="2" fill="none"/>
+                                <path d="M385 205 Q388 200 391 205" stroke="#32CD32" stroke-width="1" fill="none"/>
+                            </g>
+                            
+                            <!-- Carrots -->
+                            <ellipse cx="230" cy="230" rx="8" ry="25" fill="#FFA500" transform="rotate(25 230 230)"/>
+                            <ellipse cx="240" cy="240" rx="6" ry="20" fill="#FF8C00" transform="rotate(35 240 240)"/>
+                            
+                            <!-- Additional garnish -->
+                            <circle cx="360" cy="220" r="6" fill="#32CD32"/>
+                            <circle cx="280" cy="220" r="5" fill="#FFD700"/>
+                            <circle cx="340" cy="140" r="4" fill="#FF69B4"/>
+                            
+                            <!-- Bowl rim highlight -->
+                            <ellipse cx="320" cy="180" rx="150" ry="100" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                            
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <div class="category-grid">
+                <div class="category-card category-meat">
+                    <div class="category-content">
+                        <h3>Super Healthy</h3>
+                        <p>Was 25% Discount</p>
+                        <button class="category-btn">Shop Now</button>
+                    </div>
+                    <div class="category-image">
+                        <img src="images/meat.png" alt="Fresh Meat" class="category-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+                            <defs>
+                                <linearGradient id="meatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#CD5C5C;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#A0522D;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="120" height="90" fill="url(#meatGrad)" rx="10"/>
+                            <text x="60" y="50" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle">🥩</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="category-card category-fruits">
+                    <div class="category-content">
+                        <h3>Fresh Fruits</h3>
+                        <p>Was 25% Discount</p>
+                        <button class="category-btn">Shop Now</button>
+                    </div>
+                    <div class="category-image">
+                        <img src="images/fruits.png" alt="Fresh Fruits" class="category-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+                            <defs>
+                                <linearGradient id="fruitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="120" height="90" fill="url(#fruitGrad)" rx="10"/>
+                            <text x="60" y="50" font-family="Arial, sans-serif" font-size="16" fill="white" text-anchor="middle">🍎🍊🍌</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="category-card category-vegetables">
+                    <div class="category-content">
+                        <h3>Fresh Vegetables</h3>
+                        <p>Get 30% Off on Your Order</p>
+                        <button class="category-btn">Shop Now</button>
+                    </div>
+                    <div class="category-image">
+                        <img src="images/vegetables.png" alt="Fresh Vegetables" class="category-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+                            <defs>
+                                <linearGradient id="vegGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#32CD32;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#228B22;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="120" height="90" fill="url(#vegGrad)" rx="10"/>
+                            <text x="60" y="50" font-family="Arial, sans-serif" font-size="16" fill="white" text-anchor="middle">🥬🥕🌶️</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="category-card category-organic">
+                    <div class="category-content">
+                        <h3>100% Organic</h3>
+                        <p>Get 30% Off on Your Order</p>
+                        <button class="category-btn">Shop Now</button>
+                    </div>
+                    <div class="category-image">
+                        <img src="images/organic.png" alt="Organic Products" class="category-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+                            <defs>
+                                <linearGradient id="organicGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#20B2AA;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#008B8B;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="120" height="90" fill="url(#organicGrad)" rx="10"/>
+                            <text x="60" y="50" font-family="Arial, sans-serif" font-size="16" fill="white" text-anchor="middle">🌿💧🌱</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Seller Section -->
+    <section class="best-seller">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon">
+                    <div style="width: 60px; height: 60px; background: #ecfdf5; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px;">🌱</div>
+                </div>
+                <p class="section-subtitle">Our Products</p>
+                <h2 class="section-title">Best Seller</h2>
+            </div>
+
+            <div class="product-showcase">
+                <div class="product-image-section">
+                    <img src="images/orange-juice.png" alt="Fresh Orange Juice" class="main-product-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="main-product-svg" style="display:none;">
+                        <svg width="400" height="320" viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="juiceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#FFA500;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="320" fill="url(#juiceGrad)" rx="20"/>
+                            <rect x="150" y="80" width="100" height="160" fill="#FFB84D" rx="15"/>
+                            <circle cx="200" cy="70" r="25" fill="#FF6347"/>
+                            <text x="200" y="280" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white" text-anchor="middle">Fresh Orange Juice</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="product-list">
+                    <div class="product-item">
+                        <img src="images/tomato.png" alt="Fresh Tomatoes" class="product-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="product-svg" style="display:none;">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" fill="#FF6347" rx="8"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle">🍅</text>
+                            </svg>
+                        </div>
+                        <div class="product-info">
+                            <h4>Variable product</h4>
+                            <div class="rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-text">(117)</span>
+                            </div>
+                            <div class="price">$ 195.00 - $ 167.00</div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="images/meat-product.png" alt="Premium Meat" class="product-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="product-svg" style="display:none;">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" fill="#CD5C5C" rx="8"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle">🥩</text>
+                            </svg>
+                        </div>
+                        <div class="product-info">
+                            <h4>Delicious meat</h4>
+                            <div class="rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-text">(100)</span>
+                            </div>
+                            <div class="price">$ 100.00</div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="images/banana.png" alt="Fresh Banana" class="product-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="product-svg" style="display:none;">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" fill="#FFD700" rx="8"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle">🍌</text>
+                            </svg>
+                        </div>
+                        <div class="product-info">
+                            <h4>Banana</h4>
+                            <div class="rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-text">(441)</span>
+                            </div>
+                            <div class="price">$ 102.00</div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="images/steak.png" alt="Fresh Meat Cut" class="product-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="product-svg" style="display:none;">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" fill="#8B0000" rx="8"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle">🥩</text>
+                            </svg>
+                        </div>
+                        <div class="product-info">
+                            <h4>Fresh Meat</h4>
+                            <div class="rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-text">(451)</span>
+                            </div>
+                            <div class="price">$ 158.00</div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="images/carrot.png" alt="Fresh Carrot" class="product-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="product-svg" style="display:none;">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" fill="#FFA500" rx="8"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle">🥕</text>
+                            </svg>
+                        </div>
+                        <div class="product-info">
+                            <h4>Carrot</h4>
+                            <div class="rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-text">(451)</span>
+                            </div>
+                            <div class="price">$ 168.00</div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="images/grape-juice.png" alt="Grape Juice" class="product-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="product-svg" style="display:none;">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" fill="#9932CC" rx="8"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle">🍇</text>
+                            </svg>
+                        </div>
+                        <div class="product-info">
+                            <h4>Grape juice</h4>
+                            <div class="rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-text">(12)</span>
+                            </div>
+                            <div class="price">$ 179.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
